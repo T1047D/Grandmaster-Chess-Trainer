@@ -1,0 +1,42 @@
+{
+  "version": "0.1.0",
+  "generated": "2026-12-12",
+  "totalGames": 23424,
+  "grandmasters": [
+    {
+      "name": "Magnus Carlsen",
+      "slug": "carlsen",
+      "file": "Carlsen.pgn",
+      "games": 7818,
+      "bytes": 5732853
+    },
+    {
+      "name": "Bobby Fischer",
+      "slug": "fischer",
+      "file": "Fischer.pgn",
+      "games": 827,
+      "bytes": 550330
+    },
+    {
+      "name": "Garry Kasparov",
+      "slug": "kasparov",
+      "file": "Kasparov.pgn",
+      "games": 2128,
+      "bytes": 1350234
+    },
+    {
+      "name": "Hikaru Nakamura",
+      "slug": "nakamura",
+      "file": "Nakamura.pgn",
+      "games": 10220,
+      "bytes": 7774589
+    },
+    {
+      "name": "Mikhail Tal",
+      "slug": "tal",
+      "file": "Tal.pgn",
+      "games": 2431,
+      "bytes": 1455126
+    }
+  ]
+}
