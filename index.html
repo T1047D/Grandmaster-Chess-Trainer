@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101311"><meta name="description" content="Study 23,424 chess games from five legendary grandmasters.">
+<title>Grandmaster Chess Trainer</title><link rel="stylesheet" href="./assets/css/style.css">
+</head>
+<body>
+<div id="loading" class="loading"><div class="loader"></div><p>Preparing your chess library…</p></div>
+<div id="app" class="app hidden">
+<aside class="sidebar">
+  <a class="brand" href="#"><span class="brand-mark">♞</span><span>GRANDMASTER<small>CHESS TRAINER</small></span></a>
+  <div class="side-label">WORKSPACE</div>
+  <button class="nav-item active" data-page="dashboard"><span>▦</span> Dashboard</button>
+  <button class="nav-item" data-page="library"><span>♟</span> Game Library <em>23k</em></button>
+  <button class="nav-item locked" title="Planned for a later phase"><span>⌘</span> Opening Explorer <i>SOON</i></button>
+  <div class="side-label">TRAINING</div>
+  <button class="nav-item locked" title="Planned for a later phase"><span>♜</span> Repertoire <i>SOON</i></button>
+  <button class="nav-item locked" title="Planned for a later phase"><span>✦</span> Puzzle Training <i>SOON</i></button>
+  <button class="nav-item locked" title="Planned for a later phase"><span>◎</span> Guess the Move <i>SOON</i></button>
+  <button class="nav-item locked" title="Planned for a later phase"><span>♔</span> Analysis <i>SOON</i></button>
+  <div class="sidebar-bottom"><div class="phase-pill"><span class="pulse"></span> PHASE 1 · FOUNDATION</div><small>Version 0.1.0</small></div>
+</aside>
+<main class="main">
+<header class="topbar"><div><div class="eyebrow">YOUR CHESS WORKSPACE</div><h1 id="page-title">Dashboard</h1></div><button id="theme-toggle" class="icon-btn" aria-label="Toggle theme">◐</button></header>
+<section id="page-dashboard" class="page active">
+  <div class="hero">
+    <div class="hero-copy"><div class="eyebrow gold">THE STUDY OF GREATNESS</div><h2>Learn from the<br><span>greatest minds.</span></h2><p>Explore legendary games, discover opening ideas, and build a stronger chess understanding — one move at a time.</p><button class="primary-btn" data-page="library">Explore game library <b>↗</b></button></div>
+    <div class="hero-art"><div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div><div class="hero-piece">♞</div><div class="hero-caption">THINK DEEPER. PLAY BETTER.</div></div>
+  </div>
+  <div class="stats-grid">
+    <article class="stat-card"><span class="stat-label">TOTAL GAMES</span><strong id="total-games">—</strong><small>Across all collections</small></article>
+    <article class="stat-card"><span class="stat-label">GRANDMASTERS</span><strong id="gm-count">—</strong><small>Legendary players</small></article>
+    <article class="stat-card"><span class="stat-label">PGN SOURCES</span><strong id="source-count">—</strong><small>Original files preserved</small></article>
+  </div>
+  <div class="section-heading"><div><div class="eyebrow">THE COLLECTION</div><h3>Choose a grandmaster</h3></div><button class="text-btn" data-page="library">View all games ↗</button></div>
+  <div id="gm-grid" class="gm-grid"></div>
+  <div class="section-heading roadmap-heading"><div><div class="eyebrow">COMING IN FUTURE PHASES</div><h3>Your training journey</h3></div></div>
+  <div class="feature-grid"><div class="feature-card"><span>♜</span><b>Opening repertoire</b><small>Study GM lines and build your own White and Black repertoire.</small></div><div class="feature-card"><span>✦</span><b>Tactical puzzles</b><small>Train with verified positions from GM games and puzzle databases.</small></div><div class="feature-card"><span>◉</span><b>Engine analysis</b><small>Review positions and understand stronger continuations with Stockfish.</small></div></div>
+</section>
+<section id="page-library" class="page">
+  <div class="library-intro"><div><div class="eyebrow">23,424 GAMES · 5 GRANDMASTERS</div><h2>Game Library</h2><p>Search, filter and inspect the original PGN records.</p></div></div>
+  <div class="filters"><label class="search-box"><span>⌕</span><input id="search-games" placeholder="Search player, opening, event, ECO…"></label><select id="gm-filter"><option value="all">All grandmasters</option><option value="carlsen">Magnus Carlsen</option><option value="fischer">Bobby Fischer</option><option value="kasparov">Garry Kasparov</option><option value="nakamura">Hikaru Nakamura</option><option value="tal">Mikhail Tal</option></select><select id="result-filter"><option value="all">All results</option><option value="1-0">White won</option><option value="0-1">Black won</option><option value="1/2-1/2">Draw</option><option value="*">Unfinished</option></select></div>
+  <div class="table-top"><span id="games-count">Loading games…</span><span>Click a game to inspect its PGN</span></div>
+  <div class="games-table"><div class="table-head"><span>PLAYERS</span><span>OPENING</span><span>RESULT</span><span>DATE</span><span>COLLECTION</span></div><div id="games-table"></div></div>
+  <div class="pagination"><button id="prev-page" class="secondary-btn">← Previous</button><span id="page-indicator">Page 1</span><button id="next-page" class="secondary-btn">Next →</button></div>
+</section>
+<section id="page-about" class="page"><h2>About this project</h2><p>A local-first chess study platform powered by original PGN collections.</p></section>
+<footer class="footer"><span>GRANDMASTER CHESS TRAINER</span><span>Built for thoughtful chess improvement.</span></footer>
+</main>
+</div>
+<div id="game-modal" class="modal hidden"><div class="modal-panel"><div class="modal-head"><div><div class="eyebrow">GAME RECORD</div><h3 id="game-modal-title">Game</h3><p id="game-modal-subtitle"></p></div><button id="close-modal" class="icon-btn">×</button></div><pre id="game-pgn"></pre><div class="modal-actions"><span class="muted">Interactive board replay arrives in Phase 2.</span><button id="copy-pgn" class="primary-btn">Copy PGN</button></div></div></div>
+<script src="./assets/js/app.js"></script>
+</body></html>
